@@ -276,6 +276,30 @@ const processed = autoLinkBibleRefs(raw);
       let tooltip = null;
       let activeRef = null;
       let pinned = false;
+      // Leaving a reference waits a moment before closing, so the mouse can cross to the link in the box.
+      let hideTimer = 0;
+      function scheduleHide() {
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+          if (!pinned) hideTooltip();
+        }, 250);
+      }
+
+      // A link under the verse to read it in context in the Bible reader at confess.catechize.ing.
+      function appendReaderLink(tip, ref) {
+        const m = String(normalizeReference(ref || "")).match(
+          /^([1-3]?[a-z]{2,3})\s+(\d+)(?::(\d+))?/,
+        );
+        if (!m) return;
+        const link = document.createElement("a");
+        link.href = `https://confess.catechize.ing/bible/${m[1]}/${m[2]}${m[3] ? `#verse-${m[3]}` : ""}`;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "Read in the Bible reader ↗";
+        link.style.cssText =
+          "display:block;margin-top:.4em;font-size:.85em;color:inherit;text-decoration:underline";
+        tip.appendChild(link);
+      }
 
       function ensureTooltip() {
         if (tooltip) return tooltip;
@@ -283,6 +307,10 @@ const processed = autoLinkBibleRefs(raw);
         tooltip.className = "bible-tooltip";
         tooltip.id = "bible-tooltip";
         tooltip.setAttribute("role", "tooltip");
+        tooltip.addEventListener("mouseenter", () => clearTimeout(hideTimer));
+        tooltip.addEventListener("mouseleave", () => {
+          if (!pinned) scheduleHide();
+        });
         document.body.appendChild(tooltip);
         return tooltip;
       }
@@ -325,6 +353,7 @@ const processed = autoLinkBibleRefs(raw);
       }
 
       async function showTooltip(el) {
+        clearTimeout(hideTimer);
         const tip = ensureTooltip();
 
         if (activeRef && activeRef !== el) {
@@ -348,6 +377,7 @@ const processed = autoLinkBibleRefs(raw);
         }
 
         setVerseText(tip, el.dataset.verseText);
+        appendReaderLink(tip, el.dataset.ref);
         el.setAttribute("aria-expanded", "true");
         el.setAttribute("aria-describedby", "bible-tooltip");
         positionTooltip(el);
@@ -368,7 +398,7 @@ const processed = autoLinkBibleRefs(raw);
             if (!pinned) showTooltip(el);
           });
           el.addEventListener("mouseleave", () => {
-            if (!pinned) hideTooltip();
+            if (!pinned) scheduleHide();
           });
           el.addEventListener("focus", () => showTooltip(el));
           el.addEventListener("blur", () => {
