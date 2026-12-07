@@ -1,22 +1,22 @@
 [
   {
     "name": "Elijah Thompson",
-    "role": "President, Director",
+    "role": "Social Media Manager, Director",
     "category": "Volunteer",
     "bio": "Elijah is husband to Lauren and a father of 3 living in central Ohio and serving the Lord through abortion abolition since 2020 both at clinics and through street evangelism and activism.",
     "photo_url": "elijahthompson2.jpg",
-    "priority": "5",
+    "priority": "10",
     "visible": "yes",
     "link_url": "https://x.com/ElijahMarkT",
     "link_label": "Elijah's X"
   },
   {
     "name": "Michael Coughlin",
-    "role": "Board Member",
+    "role": "President, Director",
     "category": "Volunteer",
     "bio": "Michael is a particular Baptist preacher who has served Christ's Church as pastor, evangelist, teacher, writer, and application developer. He lives in Ohio with his wife, Erin, and their two youngest boys, and is active in abortion abolition work and the local church. One of his favorite verses is Gal 2:20.",
     "photo_url": "michaelcoughlin.jpg",
-    "priority": "10",
+    "priority": "5",
     "visible": "yes",
     "link_url": "https://michaelcoughlin.net",
     "link_label": "Michael's Site"
