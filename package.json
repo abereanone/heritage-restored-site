@@ -20,7 +20,7 @@
     "astro": "^7.4.1"
   },
   "devDependencies": {
-    "baseline-browser-mapping": "^2.11.42",
+    "baseline-browser-mapping": "^2.11.43",
     "prettier": "^3.10.2",
     "prettier-plugin-astro": "^0.14.1"
   }
