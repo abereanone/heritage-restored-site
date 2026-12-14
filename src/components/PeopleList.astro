@@ -54,65 +54,51 @@ const gridClass = ["people-grid", className].filter(Boolean).join(" ");
 ---
 
 <div class={gridClass} data-people-grid>
-  {
-    people.map((person) => {
-      const shouldTruncate = person.bio && person.bio.length > BIO_TRUNCATE_AT;
-      const showBio = Boolean(person.bio) && !hideBio;
-      return (
-        <div class="person-card">
-          <div class="person-photo">
-            {photos[person.photo_url] ? (
-              <Image
-                src={photos[person.photo_url]}
-                alt={person.name || "Person"}
-                width={330}
-                loading="lazy"
-              />
-            ) : (
-              <span class="person-photo-initials" aria-hidden="true">
-                {initialsFor(person.name)}
-              </span>
-            )}
-          </div>
-          {person.name && <h2>{person.name}</h2>}
-          {person.role && (
-            <p>
-              <strong>{person.role}</strong>
-            </p>
-          )}
+  {people.map((person) => {
+    const shouldTruncate = person.bio && person.bio.length > BIO_TRUNCATE_AT;
+    const showBio = Boolean(person.bio) && !hideBio;
+    return <div class="person-card">
+      <div class="person-photo">
+        {photos[person.photo_url] ? (
+          <Image
+            src={photos[person.photo_url]}
+            alt={person.name || "Person"}
+            width={330}
+            loading="lazy"
+          />
+        ) : (
+          <span class="person-photo-initials" aria-hidden="true">
+            {initialsFor(person.name)}
+          </span>
+        )}
+      </div>
+      {person.name && <h2>{person.name}</h2>}
+      {person.role && <p>
+        <strong>{person.role}</strong>
+      </p>}
 
-          {showBio && (
-            <p class="person-bio">
-              <span data-bio-text data-bio-full={shouldTruncate ? person.bio : undefined}>
-                {shouldTruncate
-                  ? `${person.bio.substring(0, BIO_PREVIEW_LENGTH)} ... `
-                  : person.bio}
-              </span>
-              {shouldTruncate && (
-                <button
-                  type="button"
-                  class="inline-link-button"
-                  data-bio-toggle
-                  aria-expanded="false"
-                  hidden
-                >
-                  Read more
-                </button>
-              )}
-            </p>
-          )}
+      {showBio && <p class="person-bio">
+        <span data-bio-text data-bio-full={shouldTruncate ? person.bio : undefined}>
+          {shouldTruncate ? `${person.bio.substring(0, BIO_PREVIEW_LENGTH)} ... ` : person.bio}
+        </span>
+        {shouldTruncate && <button
+          type="button"
+          class="inline-link-button"
+          data-bio-toggle
+          aria-expanded="false"
+          hidden
+        >
+          Read more
+        </button>}
+      </p>}
 
-          {person.link_url && (
-            <p>
-              <a href={person.link_url} target="_blank" rel="noopener noreferrer">
-                {person.link_label || "Learn more"}
-              </a>
-            </p>
-          )}
-        </div>
-      );
-    })
-  }
+      {person.link_url && <p>
+        <a href={person.link_url} target="_blank" rel="noopener noreferrer">
+          {person.link_label || "Learn more"}
+        </a>
+      </p>}
+    </div>;
+  })}
 </div>
 
 <script>

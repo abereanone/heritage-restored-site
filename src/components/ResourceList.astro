@@ -37,39 +37,27 @@ const columns = getColumns(resources);
 
 <div class="columns">
   <div class="column">
-    {
-      columns.left.map(([category, links]) => (
-        <div class="category">
-          <h2>{category}</h2>
-          <ul>
-            {links.map((link) => (
-              <li>
-                <a href={link.URL} target="_blank" rel="noopener">
-                  {link["Display Name"]}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))
-    }
+    {columns.left.map(([category, links]) => <div class="category">
+      <h2>{category}</h2>
+      <ul>
+        {links.map((link) => <li>
+          <a href={link.URL} target="_blank" rel="noopener">
+            {link["Display Name"]}
+          </a>
+        </li>)}
+      </ul>
+    </div>)}
   </div>
   <div class="column">
-    {
-      columns.right.map(([category, links]) => (
-        <div class="category">
-          <h2>{category}</h2>
-          <ul>
-            {links.map((link) => (
-              <li>
-                <a href={link.URL} target="_blank" rel="noopener">
-                  {link["Display Name"]}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))
-    }
+    {columns.right.map(([category, links]) => <div class="category">
+      <h2>{category}</h2>
+      <ul>
+        {links.map((link) => <li>
+          <a href={link.URL} target="_blank" rel="noopener">
+            {link["Display Name"]}
+          </a>
+        </li>)}
+      </ul>
+    </div>)}
   </div>
 </div>
