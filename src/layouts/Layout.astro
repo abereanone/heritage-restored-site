@@ -1,11 +1,18 @@
 ---
 import { Image } from "astro:assets";
 import { autoLinkBibleRefs } from "../utils/autoLinkBibleRefs.js";
-import siteLogo from "../images/logo.webp";
+import crown from "../images/crown.png";
+import channels from "../data/channels.json";
+import "@fontsource/cinzel/latin-700.css";
+import "@fontsource/lora/latin-400.css";
+import "@fontsource/lora/latin-400-italic.css";
+import "@fontsource/lora/latin-600.css";
 import "../styles/global.css";
 
 const siteName = "Heritage Restored";
 const { title, description: propDescription, image: propImage } = Astro.props;
+// Channels without a url yet (Facebook) stay hidden until one is filled in.
+const liveChannels = channels.filter((c) => c.url);
 
 const baseDescription =
   "Heritage Restored equips Christians with theology, witness, and resources centered on love-driven abolition.";
@@ -41,55 +48,46 @@ const organizationSchema = {
     "@type": "State",
     name: "Ohio",
   },
-  sameAs: [
-    "https://www.youtube.com/@HeritageRestored",
-    "https://www.youtube.com/@HeritageRestoredStories",
-    "https://www.instagram.com/restoredheritage/",
-    "https://www.tiktok.com/@heritage_restored",
-    "https://x.com/HeritageRestord",
-  ],
+  sameAs: liveChannels.map((c) => c.url),
 };
 
 const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/resources", label: "Resources" },
-  { href: "/people", label: "People" },
-  { href: "/beliefs", label: "Beliefs" },
-  { href: "/plm_abo_ai_compare", label: "Compare" },
-  { href: "/aiivf", label: "IVF" },
+  { href: "/watch", label: "Watch" },
+  {
+    label: "About",
+    children: [
+      { href: "/beliefs", label: "Beliefs" },
+      { href: "/people", label: "People" },
+    ],
+  },
+  {
+    label: "Learn",
+    children: [
+      { href: "/resources", label: "Resources" },
+      { href: "/aiivf", label: "IVF" },
+      { href: "/contra", label: "Contraception" },
+      { href: "/plm_abo_ai_compare", label: "PLM vs ABO" },
+    ],
+  },
   { href: "/news", label: "News" },
+  { href: "/conference", label: "Events" },
   { href: "/contact", label: "Contact" },
-  { href: "/donate", label: "Donate" },
 ];
 // Trailing slashes are stripped so /people and /people/ both match.
 const currentPath = "/" + Astro.url.pathname.replace(/^\/+|\/+$/g, "");
+const isCurrent = (href) => currentPath === href;
+const groupCurrent = (item) => item.children?.some((c) => isCurrent(c.href));
 
 // Capture all slot content and auto-link Bible refs
 const raw = Astro.slots.default ? await Astro.slots.render("default") : "";
 const processed = autoLinkBibleRefs(raw);
 ---
 
-<html lang="en" class="theme-root">
+<html lang="en" class="theme-root dark-mode">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{documentTitle}</title>
-    {/* Must run before first paint, or dark-mode visitors get a white flash. */}
-    <script is:inline>
-      (function () {
-        try {
-          var stored = localStorage.getItem("theme");
-          var prefersDark =
-            window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-          var theme = stored || (prefersDark ? "dark" : "light");
-          if (theme === "dark") {
-            document.documentElement.classList.add("dark-mode");
-          }
-        } catch (e) {
-          /* localStorage unavailable (private mode); fall through to light. */
-        }
-      })();
-    </script>
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
@@ -123,87 +121,57 @@ const processed = autoLinkBibleRefs(raw);
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Skip to main content</a>
-    <header>
-      <button id="theme-toggle" class="theme-toggle-button" type="button">Dark Mode</button>
-      <div class="logo-container">
-        <a href="/">
-          <Image
-            src={siteLogo}
-            alt="Heritage Restored Logo"
-            class="site-logo"
-            width={380}
-            loading="eager"
-          />
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a href="/" class="brand">
+          <Image src={crown} alt="" class="brand-mark" height={104} loading="eager" />
+          <span>Heritage Restored</span>
         </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          Menu
+        </button>
+        <nav id="site-nav" aria-label="Main">
+          <ul class="nav-list">
+            {navLinks.map((item) =>
+              item.children ? (
+                <li class="has-sub">
+                  <button
+                    type="button"
+                    class="sub-toggle"
+                    aria-expanded="false"
+                    data-current={groupCurrent(item) ? "true" : undefined}
+                  >
+                    {item.label}
+                    <span aria-hidden="true" class="caret"> ▾ </span>
+                  </button>
+                  <ul class="sub-list">
+                    {item.children.map((c) => <li>
+                      <a href={c.href} aria-current={isCurrent(c.href) ? "page" : undefined}>
+                        {c.label}
+                      </a>
+                    </li>)}
+                  </ul>
+                </li>
+              ) : (
+                <li>
+                  <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ),
+            )}
+            <li>
+              <a
+                href="/donate"
+                class="btn btn-gold nav-donate"
+                aria-current={isCurrent("/donate") ? "page" : undefined}
+              >
+                Donate
+              </a>
+            </li>
+          </ul>
+        </nav>
       </div>
-      <nav aria-label="Main">
-        <div>
-          {navLinks.map((link) => <a
-            href={link.href}
-            aria-current={currentPath === link.href ? "page" : undefined}
-          >
-            {link.label}
-          </a>)}
-        </div>
-        <div class="social">
-          <a href="https://www.youtube.com/@HeritageRestored" target="_blank" aria-label="YouTube">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 576 512"
-              fill="currentColor"
-              width="20"
-              height="20"
-            >
-              <path
-                d="M549.7 124.1c-6.3-23.8-24.9-42.4-48.6-48.7C456.5 64 288 64 288 64s-168.5 0-213.1 11.4c-23.8 6.3-42.4 24.9-48.6 48.7C16 168.7 16 256 16 256s0 87.3 10.3 131.9c6.3 23.8 24.9 42.4 48.6 48.7C119.5 448 288 448 288 448s168.5 0 213.1-11.4c23.8-6.3 42.4-24.9 48.6-48.7C560 343.3 560 256 560 256s0-87.3-10.3-131.9zM232 336V176l142.7 80L232 336z"
-              ></path>
-            </svg>
-          </a>
-          <a
-            href="https://www.instagram.com/restoredheritage/"
-            target="_blank"
-            aria-label="Instagram"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 448 512"
-              fill="currentColor"
-              width="20"
-              height="20"
-            >
-              <path
-                d="M224,202.66A53.34,53.34,0,1,0,277.34,256,53.38,53.38,0,0,0,224,202.66Zm124.71-41a54,54,0,0,0-30.18-30.18C296.09,122.24,256,120,224,120s-72.09,2.24-94.53,11.49a54,54,0,0,0-30.18,30.18C88.24,151.91,86,191.91,86,224s2.24,72.09,11.49,94.53a54,54,0,0,0,30.18,30.18C151.91,359.76,191.91,362,224,362s72.09-2.24,94.53-11.49a54,54,0,0,0,30.18-30.18C359.76,296.09,362,256,362,224S359.76,151.91,348.71,161.66ZM398.8,80.41A47.19,47.19,0,1,0,446,127.6,47.19,47.19,0,0,0,398.8,80.41ZM224,338.66A114.66,114.66,0,1,1,338.66,224,114.77,114.77,0,0,1,224,338.66Z"
-              ></path>
-            </svg>
-          </a>
-          <a href="https://www.tiktok.com/@heritage_restored" target="_blank" aria-label="TikTok">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 448 512"
-              fill="currentColor"
-              width="20"
-              height="20"
-            >
-              <path
-                d="M448,209.3V129.8a127.2,127.2,0,0,1-75-23.7V285.5a136.43,136.43,0,1,1-136.5-136.5,134.21,134.21,0,0,1,16.7,1.1V103.6a178.59,178.59,0,0,0-16.7-.8C106.5,102.8,0,209.3,0,336S106.5,569.2,233.3,569.2,448,462.7,448,336Z"
-              ></path>
-            </svg>
-          </a>
-          <a href="https://x.com/HeritageRestord" target="_blank" aria-label="X">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 512 512"
-              fill="currentColor"
-              width="20"
-              height="20"
-            >
-              <path
-                d="M370.6 36H449L304.1 217.5 475 476H338.6L234.4 322.3 112.1 476H33.1L188.5 284.2 23 36H163.3L257.7 175.4 370.6 36z"
-              ></path>
-            </svg>
-          </a>
-        </div>
-      </nav>
     </header>
 
     <main id="main">
@@ -211,62 +179,77 @@ const processed = autoLinkBibleRefs(raw);
       <div set:html={processed} />
     </main>
 
-    <footer>
-      <p>At Heritage Restored, all our work is dedicated to the public domain.</p>
-      <p>
-        Heritage Restored is a tax-exempt 501(c)(3) organization recognized by the IRS.
-        Contributions are tax-deductible to the extent allowed by law. EIN 39-3248627
-      </p>
-      <p>
-        <a
-          href="https://github.com/abereanone/heritage-restored-site/issues/new"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Report an Issue
-        </a>
-      </p>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-cols">
+          <div>
+            <p class="footer-head">About</p>
+            <a href="/beliefs">Beliefs</a>
+            <a href="/people">People</a>
+            <a href="/news">News</a>
+            <a href="/conference">Events</a>
+          </div>
+          <div>
+            <p class="footer-head">Learn</p>
+            <a href="/resources">Resources</a>
+            <a href="/aiivf">IVF</a>
+            <a href="/contra">Contraception</a>
+            <a href="/plm_abo_ai_compare">PLM vs ABO</a>
+          </div>
+          <div>
+            <p class="footer-head">Watch &amp; follow</p>
+            {liveChannels.map((c) => <a href={c.url} target="_blank" rel="noopener">
+              {c.handle === "Heritage Restored Stories" ? "YouTube · Stories" : c.name}
+            </a>)}
+          </div>
+          <div>
+            <p class="footer-head">Get involved</p>
+            <a href="/contact">Contact</a>
+            <a href="/donate">Donate</a>
+            <a
+              href="https://github.com/abereanone/heritage-restored-site/issues/new"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Report an Issue
+            </a>
+          </div>
+        </div>
+        <div class="footer-legal">
+          <p>At Heritage Restored, all our work is dedicated to the public domain.</p>
+          <p>
+            Heritage Restored is a tax-exempt 501(c)(3) organization recognized by the IRS.
+            Contributions are tax-deductible to the extent allowed by law. EIN 39-3248627
+          </p>
+        </div>
+      </div>
     </footer>
 
     <script>
-      // Theme toggle. The class is already set by the inline head script; this
-      // only syncs the button label and persists an explicit choice.
-      const toggleBtn = document.getElementById("theme-toggle");
-      const root = document.documentElement;
-
-      function syncLabel() {
-        const isDark = root.classList.contains("dark-mode");
-        toggleBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
-        toggleBtn.setAttribute("aria-pressed", String(isDark));
-      }
-
-      syncLabel();
-
-      toggleBtn.addEventListener("click", () => {
-        const nextTheme = root.classList.contains("dark-mode") ? "light" : "dark";
-        root.classList.toggle("dark-mode", nextTheme === "dark");
-        try {
-          localStorage.setItem("theme", nextTheme);
-        } catch (e) {
-          /* ignore */
-        }
-        syncLabel();
+      // Mobile menu and dropdowns. Without JS the dropdowns still open on hover
+      // and keyboard focus (CSS), and the mobile menu shows expanded.
+      document.documentElement.classList.add("js");
+      const menuBtn = document.querySelector(".menu-toggle");
+      menuBtn?.addEventListener("click", () => {
+        const open = menuBtn.getAttribute("aria-expanded") !== "true";
+        menuBtn.setAttribute("aria-expanded", String(open));
       });
-
-      // Follow the OS while the visitor has not made an explicit choice.
-      if (window.matchMedia) {
-        window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (event) => {
-          let stored = null;
-          try {
-            stored = localStorage.getItem("theme");
-          } catch (e) {
-            /* ignore */
-          }
-          if (stored) return;
-          root.classList.toggle("dark-mode", event.matches);
-          syncLabel();
+      const subs = document.querySelectorAll(".sub-toggle");
+      subs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const open = btn.getAttribute("aria-expanded") !== "true";
+          subs.forEach((b) => b.setAttribute("aria-expanded", "false"));
+          btn.setAttribute("aria-expanded", String(open));
         });
-      }
+      });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".has-sub")) {
+          subs.forEach((b) => b.setAttribute("aria-expanded", "false"));
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") subs.forEach((b) => b.setAttribute("aria-expanded", "false"));
+      });
     </script>
 
     <script>

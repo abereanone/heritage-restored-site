@@ -1,0 +1,47 @@
+---
+import channels from "../data/channels.json";
+
+// Channels without a url yet (Facebook) stay hidden until one is filled in.
+const live = channels.filter((c) => c.url);
+---
+
+<ul class="channel-links">
+  {live.map((c) => <li>
+    <a href={c.url} target="_blank" rel="noopener">
+      <span class="ch-name">{c.name}</span>
+      <span class="ch-handle">{c.handle}</span>
+    </a>
+  </li>)}
+</ul>
+
+<style>
+  .channel-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: 0.75rem;
+  }
+  .channel-links a {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0.9rem 1.2rem;
+    text-decoration: none;
+  }
+  .channel-links a:hover,
+  .channel-links a:focus {
+    border-color: var(--gold);
+  }
+  .ch-name {
+    color: var(--heading);
+    font-weight: 600;
+  }
+  .ch-handle {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+</style>

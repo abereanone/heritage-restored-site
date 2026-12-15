@@ -1,78 +1,282 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import FeaturedVideo from "../components/FeaturedVideo.astro";
+import ChannelLinks from "../components/ChannelLinks.astro";
+import logo from "../images/logo-gold.png";
 ---
 
 <Layout
   title="Abortion Abolition in Ohio"
   description="Heritage Restored is an abortion abolitionist organization in Ohio serving Jesus Christ — standing for the total abolition of abortion with no exceptions and no compromise."
 >
-  <article>
-    <h1>Welcome to Heritage Restored</h1>
-    <p>
-      We are an abortion abolitionist organization in Ohio dedicated to serving the Lord Jesus
-      Christ.
-    </p>
+  <section class="hero wrap">
+    <div class="hero-text">
+      <p class="eyebrow">Abortion abolition in Ohio</p>
+      <h1>Reclaiming the legacy God entrusted to us.</h1>
+      <p class="hero-lede">
+        We are an abortion abolitionist organization in Ohio dedicated to serving the Lord Jesus
+        Christ. No exceptions. No compromise.
+      </p>
+      <div class="actions">
+        <a class="btn btn-gold" href="/watch">Watch our videos</a>
+        <a class="btn btn-line" href="/contact">Join the work</a>
+      </div>
+    </div>
+    <div class="hero-mark">
+      <Image src={logo} alt="" width={340} loading="eager" />
+    </div>
+  </section>
 
-    <ul class="social-links">
-      <li>
-        <a href="https://www.youtube.com/@HeritageRestored" target="_blank"
-          >Heritage Restored YouTube</a
-        >
-      </li>
-      <li>
-        <a href="https://www.youtube.com/@HeritageRestoredStories" target="_blank"
-          >Heritage Restored Stories YouTube</a
-        >
-      </li>
-      <li><a href="https://www.instagram.com/restoredheritage/" target="_blank">Instagram</a></li>
-      <li><a href="https://www.tiktok.com/@heritage_restored" target="_blank">TikTok</a></li>
-      <li><a href="https://x.com/HeritageRestord" target="_blank">X</a></li>
-    </ul>
+  <section class="wrap watch-strip" aria-labelledby="watch-on">
+    <p class="eyebrow" id="watch-on">Watch our videos on</p>
+    <ChannelLinks />
+  </section>
 
-    <h2>The Mission of Heritage Restored</h2>
+  <section class="verse-band">
+    <div class="wrap">
+      <p class="verse">“Children are a heritage from Yahweh, the fruit of the womb a reward.”</p>
+      <p class="eyebrow">Psalm 127:3</p>
+    </div>
+  </section>
 
-    <h3>Reclaiming the legacy God entrusted to us — and acting on it <strong>today</strong></h3>
+  <section class="wrap mission">
+    <h2>Our Mission</h2>
+    <div class="pillars">
+      <div class="pillar">
+        <p class="numeral" aria-hidden="true">I</p>
+        <h3>Defend Every Child</h3>
+        <p>
+          We stand unapologetically for the <strong>total abolition of abortion</strong>—no
+          exceptions, no compromise. Every child bears the image of God.
+        </p>
+      </div>
+      <div class="pillar">
+        <p class="numeral" aria-hidden="true">II</p>
+        <h3>Honor the Legacy of the Faithful</h3>
+        <p>
+          We walk on the shoulders of the faithful who came before us, eyes fixed on
+          <strong>Jesus Christ</strong>, whose gospel has made us heirs of God's eternal Kingdom.
+        </p>
+      </div>
+      <div class="pillar">
+        <p class="numeral" aria-hidden="true">III</p>
+        <h3>Restore a Nation Worth Inheriting</h3>
+        <p>
+          Conversion of hearts through the gospel, rejection of child sacrifice, biblical marriage,
+          and bold public acknowledgment of Christ as King.
+        </p>
+      </div>
+    </div>
+    <p class="center"><a href="/beliefs">Read what we believe →</a></p>
+  </section>
 
-    <h4>1 · Defend Every Child</h4>
-    “Children are a heritage from Yahweh, the fruit of the womb a reward.” — <em>Psalm 127:3</em>
-    <p>
-      We stand unapologetically for the <strong>total abolition of abortion</strong>—no exceptions,
-      no compromise. Every child bears the image of God, and every life matters for His glory.
-    </p>
+  <section class="wrap feature">
+    <div class="feature-video">
+      <FeaturedVideo />
+    </div>
+    <div class="news-card">
+      <p class="eyebrow">Latest news</p>
+      <h3>Michael Coughlin Elected President of Heritage Restored</h3>
+      <p>A note from the new President.</p>
+      <a href="/news">Read the note →</a>
+    </div>
+  </section>
 
-    <h4>2 · Honor the Legacy of the Faithful</h4>
-    <p>
-      We walk the path paved by the faithful men and women who came before us—not standing with
-      them, but <strong>on their shoulders</strong>. Above all, we fix our eyes on
-      <strong>Jesus Christ</strong>, the author and finisher of our faith, whose
-      <strong>gospel</strong> has made us heirs of God's eternal Kingdom.
-    </p>
-
-    <h4>3 · Restore a Nation Worth Inheriting</h4>
-    <p>
-      We fight for a future where our children inherit a nation under God’s <strong>favor</strong>,
-      not His <strong>judgment</strong>. That requires national repentance and a return to truth:
-    </p>
-    <ul>
-      <li><strong>Conversion of hearts via the gospel of Jesus Christ</strong></li>
-      <li><strong>Rejection of child sacrifice</strong></li>
-      <li><strong>Defense of biblical marriage, sexuality, and gender roles</strong></li>
-      <li><strong>Bold public acknowledgment of Christ as King</strong></li>
-    </ul>
-    <p>
-      With repentance must come obedience—and with obedience, the hope that God may
-      <strong>relent of the judgment</strong> we rightly deserve.
-    </p>
-
-    <hr />
-
-    <h2>It’s not enough to simply <em>agree</em>.</h2>
-    <p>
-      <strong>Pray. Speak. Act.</strong><br /><a href="contact">Join</a> <em>Heritage Restored</em>
-      and be part of the movement to reclaim truth and rebuild a righteous inheritance.
-    </p>
-    <FeaturedVideo />
-    <p class="back-to-top"><a href="#top">↑ Back to top</a></p>
-  </article>
+  <section class="cta-band">
+    <div class="wrap cta-inner">
+      <div>
+        <h2>Pray. Speak. Act.</h2>
+        <p>
+          It’s not enough to simply agree. Join <em>Heritage Restored</em> and be part of the
+          movement to reclaim truth and rebuild a righteous inheritance.
+        </p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-dark" href="/contact">Join us</a>
+        <a class="btn btn-dark-line" href="/donate">Give</a>
+      </div>
+    </div>
+  </section>
 </Layout>
+
+<style>
+  .eyebrow {
+    font-family: var(--heading-font);
+    color: var(--gold);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    margin: 0 0 1rem;
+  }
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3rem;
+    padding-block: 5rem 4rem;
+  }
+  .hero-text {
+    flex: 999 1 30rem;
+    min-width: 0;
+  }
+  .hero h1 {
+    font-size: clamp(2.3rem, 1.6rem + 3vw, 3.8rem);
+    line-height: 1.1;
+    margin: 0;
+  }
+  .hero-lede {
+    font-size: 1.15rem;
+    color: var(--text-soft);
+    max-width: 34em;
+    margin: 1.5rem 0 0;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 2rem;
+  }
+  .hero-mark {
+    flex: 1 1 16rem;
+    display: flex;
+    justify-content: center;
+  }
+  .hero-mark img {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+  }
+  .watch-strip {
+    padding-bottom: 4rem;
+  }
+  .verse-band {
+    background: var(--surface);
+    border-block: 1px solid var(--line);
+    text-align: center;
+    padding-block: 3.5rem;
+  }
+  .verse {
+    font-style: italic;
+    font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem);
+    line-height: 1.4;
+    color: var(--heading);
+    max-width: 30em;
+    margin: 0 auto 1rem;
+  }
+  .verse-band .eyebrow {
+    margin: 0;
+  }
+  .mission {
+    padding-block: 5rem;
+  }
+  .mission h2 {
+    text-align: center;
+    margin: 0 0 2.5rem;
+  }
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 1.5rem;
+  }
+  .pillar {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 2rem 1.8rem;
+  }
+  .pillar h3 {
+    margin: 1rem 0 0.6rem;
+  }
+  .pillar p {
+    color: var(--text-soft);
+    margin: 0;
+  }
+  .pillar .numeral {
+    font-family: var(--heading-font);
+    font-size: 2.4rem;
+    line-height: 1;
+    color: var(--gold);
+  }
+  .center {
+    text-align: center;
+    margin-top: 2rem;
+  }
+  .feature {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding-bottom: 5rem;
+  }
+  .feature-video {
+    flex: 999 1 32rem;
+    min-width: 0;
+  }
+  .news-card {
+    flex: 1 1 17rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    align-self: flex-start;
+  }
+  .news-card .eyebrow,
+  .news-card h3,
+  .news-card p {
+    margin: 0;
+  }
+  .news-card p {
+    color: var(--text-soft);
+  }
+  .cta-band {
+    background: var(--gold);
+    color: #0f0e0c;
+  }
+  .cta-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-block: 4.5rem;
+  }
+  .cta-inner > div:first-child {
+    flex: 1 1 28rem;
+  }
+  .cta-band h2 {
+    color: #0f0e0c;
+    margin: 0;
+    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+  .cta-band p {
+    margin: 0.8rem 0 0;
+    font-size: 1.1rem;
+  }
+  .cta-band .actions {
+    margin-top: 0;
+  }
+  .btn-dark {
+    background: #0f0e0c;
+    color: var(--heading);
+  }
+  .btn-dark:hover,
+  .btn-dark:focus {
+    background: #2a251d;
+    color: var(--heading);
+  }
+  .btn-dark-line {
+    border: 1px solid #0f0e0c;
+    color: #0f0e0c;
+  }
+  .btn-dark-line:hover,
+  .btn-dark-line:focus {
+    background: rgba(15, 14, 12, 0.1);
+    color: #0f0e0c;
+  }
+  .cta-band a:focus-visible {
+    outline-color: #0f0e0c;
+  }
+</style>
