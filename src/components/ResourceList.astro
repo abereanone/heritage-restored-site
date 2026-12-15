@@ -41,7 +41,11 @@ const columns = getColumns(resources);
       <h2>{category}</h2>
       <ul>
         {links.map((link) => <li>
-          <a href={link.URL} target="_blank" rel="noopener">
+          <a
+            href={link.URL}
+            target={link.URL.startsWith("/") ? undefined : "_blank"}
+            rel={link.URL.startsWith("/") ? undefined : "noopener"}
+          >
             {link["Display Name"]}
           </a>
         </li>)}
@@ -53,7 +57,11 @@ const columns = getColumns(resources);
       <h2>{category}</h2>
       <ul>
         {links.map((link) => <li>
-          <a href={link.URL} target="_blank" rel="noopener">
+          <a
+            href={link.URL}
+            target={link.URL.startsWith("/") ? undefined : "_blank"}
+            rel={link.URL.startsWith("/") ? undefined : "noopener"}
+          >
             {link["Display Name"]}
           </a>
         </li>)}

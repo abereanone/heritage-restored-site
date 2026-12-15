@@ -177,7 +177,7 @@
     "Sort Order": "5",
     "Category": "What is Abortion?",
     "Display Name": "Contraception Methods?",
-    "URL": "https://heritagerestored.org/contra"
+    "URL": "/contra"
   },
   {
     "Sort Order": "1",
@@ -219,13 +219,13 @@
     "Sort Order": "5",
     "Category": "Are you Pro Life?",
     "Display Name": "Compare Pro-life and Abo responses",
-    "URL": "https://heritagerestored.org/plm_abo_ai_compare/"
+    "URL": "/plm_abo_ai_compare"
   },
   {
     "Sort Order": "6",
     "Category": "What is Abortion?",
     "Display Name": "Why is ALL IVF Wrong?",
-    "URL": "https://heritagerestored.org/aiivf"
+    "URL": "/aiivf"
   },
   {
     "Sort Order": "7",

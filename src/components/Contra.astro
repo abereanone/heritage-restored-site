@@ -28,7 +28,7 @@ items.sort((a, b) => {
 <div class="contra-grid">
   {items.map((item) => <div class={`contra-card ${(item.Category || "").toLowerCase()}`}>
     <h2>{item.Method}</h2>
-    <h2>{item.Category}</h2>
+    <p class="contra-tag">{item.Category}</p>
     {item.NotesMechanism && <p><strong>Mechanism:</strong> {item.NotesMechanism}</p>}
   </div>)}
 </div>

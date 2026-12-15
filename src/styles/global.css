@@ -481,20 +481,6 @@ main {
   padding-top: 0.5rem;
 }
 
-/* Contra cards carry their own light backgrounds in both themes, so text stays
-   black regardless of the active theme. */
-.contra-card {
-  color: #000;
-}
-
-/* The crimson "abortive" card is dark enough that black text lands at 4.21:1,
-   under the 4.5:1 AA floor. White text on the same crimson is 4.99:1, which
-   passes while keeping the strong red category signal. */
-.contra-card.abortive,
-html.dark-mode .contra-card.abortive {
-  color: #fff;
-}
-
 /* ==== Resources Page Styles ==== */
 .columns {
   display: grid;
@@ -523,58 +509,60 @@ html.dark-mode .contra-card.abortive {
   padding-left: 1.2rem;
 }
 
-/* ==== Contra Page Styles ==== */
-.contra-card.abortive {
-  background-color: #dc143c;
-}
-.contra-card.abortifacient {
-  background-color: #f8d7da;
-}
-.contra-card.contraceptive {
-  background-color: #d4edda;
-}
-
+/* ==== Contra Page Styles ====
+   Dark cards; the category shows as a coloured top edge and label. */
 .contra-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-  gap: 2rem;
-  padding: 2rem 1rem;
-  max-width: calc(3 * 350px + 2 * 2rem);
-  margin: 0 auto;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: 1.25rem;
+  padding: 1.5rem 0;
 }
 
 .contra-card {
-  background: var(--bg-color);
-  border: 1px solid var(--card-border);
-  border-radius: 8px;
-  padding: 0.75rem 1rem;
-  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--cat, var(--line));
+  border-radius: 10px;
+  padding: 1.25rem 1.4rem;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  height: 100%;
+  gap: 0.6rem;
 }
-
-.contra-card h2,
-.contra-card h3 {
-  color: inherit;
+.contra-card.contraceptive {
+  --cat: #4f9a62;
+  --cat-bg: #1f3a26;
+  --cat-text: #b5e3bf;
+}
+.contra-card.abortifacient {
+  --cat: #c98a2b;
+  --cat-bg: #4a3412;
+  --cat-text: #f3cf8f;
+}
+.contra-card.abortive {
+  --cat: #c8102e;
+  --cat-bg: #b3122f;
+  --cat-text: #ffffff;
 }
 .contra-card h2 {
-  margin-top: 0;
-  margin-bottom: 0.25rem;
+  margin: 0;
+  font-size: 1.15rem;
+}
+.contra-tag {
+  align-self: flex-start;
+  margin: 0;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  background: var(--cat-bg, var(--surface-2));
+  color: var(--cat-text, var(--text-color));
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 .contra-card p {
-  margin: 0.25rem 0;
+  margin: 0;
+  color: var(--text-soft);
 }
 
-@media (max-width: 600px) {
-  .contra-grid {
-    grid-template-columns: 1fr;
-    gap: 3rem;
-    padding: 1rem;
-    max-width: 100%;
-  }
-}
 article {
   max-width: clamp(62ch, 90vw, 110ch);
   margin: 0 auto;
