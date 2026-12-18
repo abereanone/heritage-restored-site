@@ -1,0 +1,16 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const EMAIL = "heritagerestoredabolition@gmail.com";
+---
+
+<Layout title="Request Not Sent" description="Your speaker request could not be sent.">
+  <article>
+    <h1>Request Not Sent</h1>
+    <p>
+      Sorry, your request didn't go through. Please email it to
+      <a href={`mailto:${EMAIL}?subject=Speaker%20request`}>{EMAIL}</a>.
+    </p>
+    <p><a href="/speakers">← Back to the request form</a></p>
+  </article>
+</Layout>

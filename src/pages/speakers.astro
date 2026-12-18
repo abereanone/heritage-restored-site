@@ -1,0 +1,251 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import people from "../data/people.json";
+import logo from "../images/logo-gold.png";
+
+const photoModules = import.meta.glob("../images/people/*.{jpg,jpeg,png,webp}", {
+  eager: true,
+  import: "default",
+});
+const photos = Object.fromEntries(
+  Object.entries(photoModules).map(([path, mod]) => [path.split("/").pop(), mod]),
+);
+
+const speakers = ["Michael Coughlin", "Logan Ramsey", "Elijah Thompson"].map((name) => {
+  const person = people.find((p) => p.name === name);
+  return { name, photo: photos[person?.photo_url ?? ""] };
+});
+---
+
+<Layout
+  title="Request a Speaker"
+  description="Invite a Heritage Restored speaker to your church or event. Our speakers always come for free."
+>
+  <article>
+    <h1>Request a Speaker</h1>
+
+    <div class="free-note">
+      <p>
+        <strong>Heritage Restored speakers will always come and speak for free.</strong> We do not
+        require any compensation whatsoever.
+      </p>
+      <p>
+        Individual speakers do accept honorariums and help with travel, if that is something you are
+        willing to do.
+      </p>
+    </div>
+
+    <form class="speaker-form" action="/api/speaker-request" method="post">
+      <fieldset class="speaker-pick">
+        <legend>Who would you like to hear?</legend>
+        <div class="speaker-grid">
+          {speakers.map((s, i) => <label class="speaker">
+            <input type="radio" name="speaker" value={s.name} required={i === 0} />
+            <span class="speaker-photo">
+              {s.photo && <Image src={s.photo} alt="" width={330} loading="lazy" />}
+            </span>
+            <span class="speaker-name">{s.name}</span>
+          </label>)}
+          <label class="speaker">
+            <input type="radio" name="speaker" value="Any available speaker" />
+            <span class="speaker-photo speaker-any">
+              <Image src={logo} alt="" width={200} loading="lazy" />
+            </span>
+            <span class="speaker-name">Any available speaker</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="fields">
+        <label>
+          Your name
+          <input type="text" name="name" autocomplete="name" maxlength="200" required />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" autocomplete="email" maxlength="200" required />
+        </label>
+        <label>
+          <span>Phone <span class="opt">(optional)</span></span>
+          <input type="tel" name="phone" autocomplete="tel" maxlength="50" />
+        </label>
+        <label>
+          <span>Church or organization <span class="opt">(optional)</span></span>
+          <input type="text" name="org" autocomplete="organization" maxlength="200" />
+        </label>
+        <label class="wide">
+          When?
+          <input
+            type="text"
+            name="when"
+            maxlength="500"
+            placeholder="A date, a range, or not sure yet"
+          />
+        </label>
+        <label class="wide">
+          Where?
+          <input
+            type="text"
+            name="where"
+            maxlength="500"
+            placeholder="Church, venue, city, or not sure yet"
+          />
+        </label>
+        <label class="wide">
+          Tell us about the event
+          <textarea name="about" rows="5" maxlength="4000"></textarea>
+        </label>
+        <label class="hp" aria-hidden="true">
+          Website
+          <input type="text" name="website" tabindex="-1" autocomplete="off" />
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-gold">Send request</button>
+    </form>
+  </article>
+</Layout>
+
+<style>
+  .free-note {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0 2.5rem;
+  }
+  .free-note p {
+    margin: 0;
+  }
+  .free-note p + p {
+    margin-top: 0.6rem;
+    color: var(--text-soft);
+  }
+  .speaker-pick {
+    border: 0;
+    padding: 0;
+    margin: 0 0 2rem;
+  }
+  legend {
+    font-family: var(--heading-font);
+    color: var(--heading);
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .speaker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1rem;
+  }
+  .speaker {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem 1rem;
+    background: var(--surface);
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: center;
+  }
+  .speaker:hover {
+    border-color: var(--gold);
+  }
+  .speaker:has(input:checked) {
+    border-color: var(--gold);
+    background: var(--surface-2);
+  }
+  .speaker:has(input:focus-visible) {
+    outline: 2px solid var(--gold-h);
+    outline-offset: 3px;
+  }
+  .speaker input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .speaker-photo {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--photo-bg);
+  }
+  .speaker-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .speaker-any {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .speaker-any img {
+    width: 75%;
+    height: auto;
+    object-fit: contain;
+  }
+  .speaker-name {
+    font-family: var(--heading-font);
+    color: var(--heading);
+    font-weight: 700;
+  }
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.25rem 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .fields label {
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    gap: 0.4rem;
+    font-weight: 600;
+  }
+  .fields .wide {
+    grid-column: 1 / -1;
+  }
+  .opt {
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  textarea {
+    font: inherit;
+    color: var(--text-color);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0.65rem 0.8rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  input:focus,
+  textarea:focus {
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+  }
+  ::placeholder {
+    color: var(--text-muted);
+  }
+  button.btn {
+    font: inherit;
+    font-weight: 600;
+    border: 0;
+    cursor: pointer;
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+  }
+</style>
