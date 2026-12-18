@@ -3,7 +3,7 @@
 // The only code is worker/index.js: the speaker request form's POST handler.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "heritage-restored",
+  "name": "heritage-restored-site",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-17",
   "account_id": "6481c7e370bbed874eb7679096eb1612",
@@ -25,8 +25,6 @@
   "ratelimits": [
     { "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
   ],
-  // No routes yet: heritagerestored.org still points at the Pages project, and a
-  // custom_domain route here would fail the deploy. After the first deploy the domain
-  // moves to this Worker; then add
-  // "routes": [{ "pattern": "heritagerestored.org", "custom_domain": true }].
+  // Moved from the Pages project 2026-12-17. www is a CNAME to the apex and redirects to it.
+  "routes": [{ "pattern": "heritagerestored.org", "custom_domain": true }],
 }
