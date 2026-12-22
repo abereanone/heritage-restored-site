@@ -18,13 +18,13 @@
     // The form POST and the /admin back end must reach worker/index.js, not the static file layer.
     "run_worker_first": ["/api/*", "/admin", "/admin/*"],
   },
-  // /admin back end (worker/admin/). Schema in migrations/. LOCAL ONLY so far: the id below is
-  // a placeholder until the remote database is created (`npx wrangler d1 create hr-admin`).
+  // /admin back end (worker/admin/). Schema in migrations/; apply new ones with
+  // `npx wrangler d1 migrations apply hr-admin --remote` BEFORE pushing code that needs them.
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "hr-admin",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "9e0ba73e-876e-4396-b538-28302cb114ff",
       "migrations_dir": "migrations",
     },
   ],

@@ -1,7 +1,7 @@
 # HR Admin back end
 
-Built and tested locally 2026-12-22. **Not deployed:** the remote D1 database doesn't exist yet
-(see "Going live").
+Built and tested locally 2026-12-22. Remote D1 `hr-admin` created and migrated the same day.
+**Not deployed yet:** needs the Resend secret, an owner, and a push (see "Going live").
 
 ## 1. Structure
 
@@ -124,11 +124,8 @@ codes) print to the wrangler console instead of sending.
 
 ## 8. Going live
 
-Until steps 1–2 are done, `wrangler.jsonc` has a placeholder database ID, so **any push to `main`
-will fail to deploy** (the site would stay on its last version).
-
-1. `npx wrangler d1 create hr-admin`, and put its ID in `wrangler.jsonc`.
-2. `npx wrangler d1 migrations apply hr-admin --remote`
+1. ~~`npx wrangler d1 create hr-admin`~~ (done 2026-12-22, ID in `wrangler.jsonc`).
+2. ~~`npx wrangler d1 migrations apply hr-admin --remote`~~ (done 2026-12-22).
 3. `npx wrangler secret put RESEND_API_KEY` (paste the key there, not in chat).
 4. `node scripts/admin-add-person.mjs --remote <you> "<name>" owner invoice-approver`
 5. Push. Workers Builds deploys it.
