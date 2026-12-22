@@ -28,6 +28,8 @@ import { syncAll, syncSheets, parseSpreadsheetId, sheetUrl } from "./sheets.js";
 const BASE = "/admin/invoices/";
 const isSubmitter = (u) => u.roles.has("invoice-submitter");
 const isApprover = (u) => hasRole(u, "invoice-approver");
+// Google Sheet sync stays hidden until the service account exists (or locally, for the demo sheet).
+const sheetsOn = (env) => !!(env.GOOGLE_SERVICE_ACCOUNT || env.DEV);
 
 export default {
   id: "invoices",
@@ -44,6 +46,7 @@ export default {
     const post = c.request.method === "POST";
     const u = c.user;
     let m;
+    if (!sheetsOn(c.env) && (rest === "sync" || rest.startsWith("sheets"))) return null;
 
     if (rest === "" && get) return isSubmitter(u) ? mine(c) : redirect(c, `${BASE}review`);
     if (rest === "lines" && post && isSubmitter(u)) return addLine(c);
@@ -82,7 +85,7 @@ function subnav(c, current) {
   const links = [
     isSubmitter(u) && ["", "My work"],
     isApprover(u) && ["review", "Review"],
-    isApprover(u) && ["sheets", "Sheets"],
+    isApprover(u) && sheetsOn(c.env) && ["sheets", "Sheets"],
     isApprover(u) && ["export.csv", "Export CSV"],
   ].filter(Boolean);
   if (links.length < 2) return "";
@@ -200,7 +203,7 @@ ${
 </table></div>
 <div class="actions"><button>Submit ticked lines as one invoice</button></div>
 </form>`
-    : h`<p class="muted">No drafts. Lines from your sheet show up here, or add one below.</p>`
+    : h`<p class="muted">No drafts. Add a line below${sheets.results.length ? ", or they come in from your sheet" : ""}.</p>`
 }
 
 <h2>Add a line by hand</h2>
