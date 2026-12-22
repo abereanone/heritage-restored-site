@@ -1,6 +1,9 @@
 // Everything is a static file from dist/ except the speaker request form's POST,
 // which is emailed to the HR inbox. The form works without JavaScript: the reply
 // is a 303 to a thank-you page, or to a page with the email address if sending failed.
+// /admin (login, people, invoices) lives in worker/admin/.
+
+import { handleAdmin, scheduledAdmin } from "./admin/index.js";
 
 const TO = "heritagerestoredabolition@gmail.com";
 const FROM = { email: "speakers@notify.heritagerestored.org", name: "Heritage Restored website" };
@@ -19,13 +22,20 @@ const FIELDS = [
 const MAX_LEN = 4000;
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/speaker-request") {
       if (request.method !== "POST") return new Response("Method not allowed", { status: 405 });
       return speakerRequest(request, env, url);
     }
+    if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) {
+      return handleAdmin(request, env, ctx);
+    }
     return env.ASSETS.fetch(request);
+  },
+
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(scheduledAdmin(env));
   },
 };
 
